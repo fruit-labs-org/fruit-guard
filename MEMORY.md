@@ -18,4 +18,4 @@ v0.1.0 built and tested, website and main-site section built. See "Next steps" f
 ## Log
 - 2026-12-25: 4K trailer finished in ~/Movies/my-works/fruit-guard-trailer. Everything written. Clean install from the tarball checked on macOS (Node 24) and Linux (Node 20, Docker).
 - 2026-12-25: LIVE. npm 0.1.0 (fresh install checked), repo public, guard.fruitlabs.online (version dacc289a), fruitlabs.online with the Guard section (version 81daa6d9).
-- 2026-12-25: Trailer public on YouTube (https://youtu.be/RlmXZYZEPxA, no claims) and on the user's LinkedIn. Instagram (fruitlabs.online, share-kit `reel.sh` with `ACC=fruitlabs.online`) is open until the phone is paired with this Mac again; tracker: share-kit `info/status.json`.
+- 2026-12-25: Trailer posted: YouTube https://youtu.be/RlmXZYZEPxA (no claims), LinkedIn (own profile), Instagram https://www.instagram.com/fruitlabs.online/reel/DhXCI1ryIuR/, WhatsApp close list. Not on X, Threads or the Vish Builds channel.
