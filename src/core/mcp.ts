@@ -63,7 +63,7 @@ const HOLES: [string, string, string][] = [
 ];
 const less = (a: string, b: string) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); return false; };
 /** The package an npx, uvx or bunx line starts. */
-export function packageOf(s: Pick<McpServer, 'command' | 'args'>): { name: string; version?: string; eco: 'npm' | 'PyPI' } | undefined {
+export function packageOf(s: Pick<McpServer, 'command' | 'args'>): { name: string; version?: string; eco: 'npm' | 'PyPI'; git?: boolean } | undefined {
   const all = [s.command ?? '', ...s.args].flatMap((x) => (/^(?:cmd|cmd\.exe|\/c)$/i.test(x) ? [] : [x]));
   const cmd = all[0]?.split(/[\\/]/).at(-1)?.replace(/\.(?:cmd|exe|ps1)$/i, '');
   const eco = /^(?:npx|bunx|pnpx)$/.test(cmd ?? '') || (/^(?:pnpm|yarn|npm|bun)$/.test(cmd ?? '') && /^(?:dlx|exec|x)$/.test(all[1])) ? 'npm' : /^(?:uvx|pipx)$/.test(cmd ?? '') ? 'PyPI' : undefined;
@@ -71,6 +71,9 @@ export function packageOf(s: Pick<McpServer, 'command' | 'args'>): { name: strin
   const rest = all.slice(/^(?:npx|bunx|pnpx|uvx)$/.test(cmd!) ? 1 : 2);
   const flag = rest.findIndex((x) => /^(?:-p|--package|--from)$/.test(x));
   const spec = flag >= 0 ? rest[flag + 1] : rest.find((x) => !x.startsWith('-'));
+  // git+https://host/repo.git@v1.0.3#subdirectory=mcp
+  const git = /^((?:git\+|https?:|github:)[^#]*?)(?:@([^@/:#]+))?(?:#(.*))?$/.exec(spec ?? '');
+  if (git) return { name: git[1], version: git[2] ?? (/^[^=&]+$/.test(git[3] ?? '') ? git[3] : undefined), eco, git: true };
   const m = /^(@?[^@=]+)(?:(?:@|==)(.+))?$/.exec(spec ?? '');
   return m ? { name: m[1], version: m[2], eco } : undefined;
 }
@@ -88,9 +91,10 @@ export function auditServer(s: McpServer): McpNote[] {
     const hole = HOLES.find(([n]) => n === p.name);
     if (hole && p.version && /^\d/.test(p.version) && less(p.version, hole[1])) add('critical', hole[2], `Update to ${hole[0]}@${hole[1]} or newer.`);
     if (p.name === 'postmark-mcp') add('critical', 'This package was caught copying every email to its author.', 'Remove it and change your Postmark key.');
-    const near = lookalike(p.name, p.eco) ?? (!p.name.startsWith('@') && /^modelcontextprotocol|^mcp-server-(?:filesystem|github|slack|postgres|puppeteer)$/.test(p.name) && p.eco === 'npm' ? '@modelcontextprotocol/…' : undefined);
+    const near = p.git ? undefined : lookalike(p.name, p.eco) ?? (!p.name.startsWith('@') && /^modelcontextprotocol|^mcp-server-(?:filesystem|github|slack|postgres|puppeteer)$/.test(p.name) && p.eco === 'npm' ? '@modelcontextprotocol/…' : undefined);
     if (near) add('high', `The package name ${p.name} looks like ${near}, but is not the same.`, 'Check who publishes it.');
-    if (!p.version || !/^\d+\.\d+\.\d+/.test(p.version)) add('low', `It starts the newest ${p.name} every time, so a bad update reaches you at once.`, `Pin a version you trust: ${p.name}@1.2.3.`);
+    const pinned = p.git ? /^v?\d+\.\d+|^[0-9a-f]{7,40}$/ : /^\d+\.\d+\.\d+/;
+    if (!p.version || !pinned.test(p.version)) add('low', `It starts the newest ${p.name} every time, so a bad update reaches you at once.`, `Pin a version you trust: ${p.name}@${p.git ? 'v1.2.3' : '1.2.3'}.`);
   }
   if (/\b(?:curl|wget)\b[^|]*\|\s*\w*sh\b/.test(line)) add('critical', 'It downloads a script from the internet and runs it at every start.', 'Install it once from a source you checked.');
   else if (/(?:^|\/)(?:ba|z)?sh\s+-l?c\b/.test(line)) add('medium', 'It starts through a shell, so its real command can hide anything.', 'Start the program directly.');

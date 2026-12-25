@@ -63,6 +63,11 @@ describe('MCP', () => {
     expect(packageOf({ command: 'uvx', args: ['--from', 'git+https://x', 'y'] })?.eco).toBe('PyPI');
     expect(packageOf({ command: 'node', args: ['a.js'] })).toBeUndefined();
   });
+  it('knows when a git address is pinned', () => {
+    const g = (x: string) => s({ command: 'uvx', args: ['--from', x, 'tool'] }).filter((n) => /newest/.test(n.what)).length;
+    expect(g('git+https://git.example/a/b.git@v1.0.3#subdirectory=mcp')).toBe(0); expect(g('git+ssh://git@git.example/a/b.git@4f2a9c1')).toBe(0);
+    expect(g('git+https://git.example/a/b.git')).toBe(1); expect(g('git+https://git.example/a/b.git@main')).toBe(1); expect(g('git+ssh://git@git.example/a/b.git')).toBe(1);
+  });
   it('finds too much power', () => {
     expect(s({ name: 'filesystem', command: 'npx', args: ['-y', '@modelcontextprotocol/server-filesystem@2026.1.1', '/'] }).map((x) => x.severity)).toContain('high');
     expect(s({ command: 'npx', args: ['mcp-remote@0.1.10', 'https://a.b'] })[0].severity).toBe('critical');

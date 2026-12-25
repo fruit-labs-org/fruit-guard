@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { createShield, checkUrl, type ShieldInput } from '../src/shield/index.js';
 import { ATTACKS, type Attack } from '../src/core/attacks.js';
 import { BENIGN } from '../src/core/benign.js';
+// Processor time, not clock time: a busy computer must not fail these tests.
+const cpu = () => { const u = process.cpuUsage(); return (u.user + u.system) / 1000; };
 
 export function toInput(a: Attack): ShieldInput {
   if (a.via === 'query') return { url: '/api/items?q=' + encodeURIComponent(String(a.value)) };
@@ -58,9 +60,9 @@ describe('limits', () => {
 describe('speed', () => {
   const evil = ["'".repeat(100_000), '<a '.repeat(30_000), '{{'.repeat(50_000), '../'.repeat(0) + '${'.repeat(50_000), '/*'.repeat(50_000), '&#x'.repeat(30_000), '%25'.repeat(30_000), '\\u'.repeat(50_000), ' '.repeat(100_000) + '=', "' or ".repeat(20_000), 'select '.repeat(14_000), '(select '.repeat(12_000), ';cat '.repeat(20_000), '<%'.repeat(50_000), 'a'.repeat(100_000), '`'.repeat(100_000), '("'.repeat(50_000), 'send your '.repeat(10_000), 'ignore '.repeat(14_000), '<system '.repeat(12_000), 'curl '.repeat(20_000), '![](http://'.repeat(9_000), 'QUFB'.repeat(25_000)];
   for (const e of evil) it(`100 kB of ${JSON.stringify(e.slice(0, 12))}`, () => {
-    const t = performance.now();
+    const t = cpu();
     createShield({ aiRoutes: ['/ai'] }).inspect({ method: 'POST', url: '/ai', body: { a: e } }); s.inspect({ method: 'POST', url: '/', body: { a: e } });
-    expect(performance.now() - t).toBeLessThan(1500);
+    expect(cpu() - t).toBeLessThan(1500);
   });
 });
 describe('AI routes', () => {
