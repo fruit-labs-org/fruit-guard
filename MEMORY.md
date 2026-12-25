@@ -17,3 +17,5 @@ v0.1.0 built and tested, website and main-site section built. See "Next steps" f
 
 ## Log
 - 2026-12-25: 4K trailer finished in ~/Movies/my-works/fruit-guard-trailer. Everything written. Clean install from the tarball checked on macOS (Node 24) and Linux (Node 20, Docker).
+- 2026-12-25: LIVE. npm 0.1.0 (fresh install checked), repo public, guard.fruitlabs.online (version dacc289a), fruitlabs.online with the Guard section (version 81daa6d9).
+- 2026-12-25: User approved posting the trailer: YouTube (Fruit Labs channel), Instagram (fruitlabs.online, over adb), LinkedIn (own profile). NOTHING POSTED YET. Texts are in share-kit `info/texts.json` and `captions.json` under `Fruit_Guard`. YouTube: Studio upload window opened, no file picker appeared (tab was probably not in front: run `front_tab.sh studio.youtube.com` first). Phone: adb TLS says certificate unknown, so it must be paired again. Instagram: run `reel.sh` with `ACC=fruitlabs.online`; the caption says "Link in bio", so check the bio link. LinkedIn last, it needs the YouTube link in `status.json`.
