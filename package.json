@@ -1,0 +1,68 @@
+{
+  "name": "fruit-guard",
+  "version": "0.1.0",
+  "description": "The security layer for AI coding. A local MCP server that scans code, finds secrets, checks MCP permissions and prompt injection, plus a request shield for your app.",
+  "type": "module",
+  "bin": {
+    "fruit-guard": "dist/cli.js"
+  },
+  "exports": {
+    "./shield": {
+      "types": "./dist/shield/index.d.ts",
+      "import": "./dist/shield.js",
+      "require": "./dist/shield.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.txt",
+    "install.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "site": "node site/build.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "secrets",
+    "sast",
+    "prompt-injection",
+    "waf",
+    "claude",
+    "codex",
+    "cursor",
+    "ai-agents",
+    "fruit-labs"
+  ],
+  "author": "Fruit Labs",
+  "license": "MIT",
+  "homepage": "https://guard.fruitlabs.online",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fruit-labs-org/fruit-guard.git"
+  },
+  "bugs": "https://github.com/fruit-labs-org/fruit-guard/issues",
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "ignore": "^7.0.18",
+    "tree-sitter-wasms": "^0.1.13",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "web-tree-sitter": "^0.25.10",
+    "zod": "^4.6.7"
+  }
+}

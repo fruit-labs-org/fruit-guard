@@ -1,0 +1,74 @@
+/* Fruit Guard page styles, on top of the shared Fruit Labs site styles. */
+.eyebrow { font-size: 14px; font-weight: 700; color: var(--fd-label-2); margin: 0 0 14px; }
+.hero h1 span { color: var(--fd-label-3); }
+.hero-note { margin: 16px 0 0; }
+
+.start { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.start ol { margin: 0; padding: 0 0 0 22px; display: grid; gap: 12px; }
+.start li::marker { font-weight: 700; }
+.names { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.names li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 14px 18px; border-radius: 20px; background: var(--fd-surface); box-shadow: var(--fd-shadow-card); }
+.names .tile { grid-row: span 2; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 19px; margin: 0; }
+.names code { justify-self: start; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; }
+ul.features { list-style: none; padding: 0; margin: 0; }
+.cta.on-mango { background: #F5B400; color: #2B1B00; }
+.cta .btn-plain { color: #2B1B00; }
+.btn-ink { background: #2B1B00; color: #fff; }
+.start .codebox:last-child { margin-bottom: 0; }
+.codebox-head { flex-wrap: nowrap; }
+.codebox-head .btn { flex: none; }
+.codebox pre { max-height: none; }
+@media (max-width: 1000px) { .start, .split { grid-template-columns: minmax(0, 1fr); } .split { gap: 22px; } }
+.faq { display: grid; gap: 10px; }
+.faq details { background: var(--fd-surface); border-radius: 20px; box-shadow: var(--fd-shadow-card); padding: 4px 22px; }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 17px; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--fd-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 16px no-repeat; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(180deg); }
+.faq p { max-width: 900px; }
+.faq p { margin: 0 0 16px; color: var(--fd-label-2); }
+.start h2, .split h2 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 16px; }
+@media (min-width: 1001px) { #features .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Changelog and 404 */
+.block > h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1; letter-spacing: -.045em; font-weight: 800; margin: 0 0 14px; }
+.log { display: grid; gap: 16px; max-width: var(--read); }
+.log h2 { margin: 0 0 4px; font-size: 22px; }
+.log ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; overflow-wrap: anywhere; }
+
+@media (max-width: 860px) { html:has(.menu-open) { overflow: hidden; } }
+
+/* Hero drawing: attacks stop at the pineapple, a visitor walks round to the app */
+.fort { min-width: 0; } .fort svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fort text { font-family: var(--fd-font-sans); font-weight: 700; font-size: 18px; fill: var(--fd-label); }
+.fort .sub { font-weight: 500; font-size: 14px; fill: var(--fd-label-2); }
+.fort .app rect, .fort .good rect { fill: var(--fd-surface); stroke: var(--fd-separator); }
+.fort .bad rect { fill: var(--fd-tile-cherry); } .fort .bad text { fill: #fff; }
+.fort .stem, .fort .way, .fort .sap { fill: none; stroke-width: 5; stroke-linecap: round; }
+.fort .stem { stroke: var(--fd-fruit-cherry); opacity: .4; stroke-dasharray: 2 11; }
+.fort .way { stroke: var(--fd-fruit-lime); opacity: .3; } .fort .sap { stroke: var(--fd-fruit-lime); stroke-dasharray: 12 88; animation: sap 3s linear infinite; }
+@keyframes sap { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.fort .bad { animation: bump 3.2s cubic-bezier(.4, 0, .2, 1) infinite; } .fort .b-1 { animation-delay: -.8s; } .fort .b-2 { animation-delay: -1.6s; } .fort .b-3 { animation-delay: -2.4s; }
+@keyframes bump { 0%, 60%, 100% { transform: none; } 74% { transform: translateX(22px); } 82% { transform: translateX(-7px); } }
+@media (prefers-reduced-motion: reduce) { .fort .bad { animation: none; } .fort .sap { display: none; } .fort .way { opacity: 1; } }
+
+/* Attack it */
+.arena, .arena-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.arena { margin-top: 26px; } .arena-foot { margin-top: 16px; } .arena-foot .codebox { margin: 0; }
+.arena form { display: grid; gap: 16px; align-content: start; } .arena form .btn-lg { justify-self: start; }
+.tries { display: flex; flex-wrap: wrap; gap: 8px; }
+.field select, .field textarea { width: 100%; box-sizing: border-box; font: 500 16px/1.5 var(--fd-font-sans); color: var(--fd-label); background: var(--fd-fill); border: 1px solid transparent; border-radius: 16px; padding: 12px 16px; }
+.field textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; resize: vertical; }
+.field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--fd-accent); outline-offset: 2px; }
+.answer { display: flex; flex-direction: column; min-width: 0; }
+.answer pre { flex: 1; margin: 0; padding: 16px; border-radius: 16px; background: var(--fd-fill); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.55; min-height: 220px; }
+.answer .verdict { font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -.03em; margin: 0 0 16px; }
+.answer .verdict.no { color: var(--fd-fruit-cherry); } .answer .verdict.yes { color: var(--fd-success-ink); }
+.card .scan-out { margin: 16px 0 0; white-space: pre-line; } .scan-out b { font-size: 20px; }
+.asks { list-style: none; margin: 14px 0 18px; padding: 0; display: grid; gap: 10px; } .asks li { padding: 12px 18px; border-radius: 18px; background: var(--fd-fill); font-weight: 600; }
+.nums strong { font-size: clamp(38px, 4.4vw, 58px); line-height: 1; letter-spacing: -.05em; font-weight: 800; display: block; margin-bottom: 10px; }
+@media (min-width: 1001px) { #checks .features, .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .arena, .arena-foot { grid-template-columns: minmax(0, 1fr); } }
+.hero h1 { font-size: clamp(44px, 6.1vw, 88px); }
+.hero h1 span { display: block; }

@@ -1,0 +1,18 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+export const SETUPS: Record<string, { name: string; dep: RegExp; code: string; note?: string }> = {
+  express: { name: 'Express', dep: /^express$/, code: `import express from 'express';\nimport { createShield } from 'fruit-guard/shield';\n\nconst app = express();\nconst shield = createShield({ mode: 'watch', onEvent: (e) => console.log('guard', e.kind, e.path) });\n\napp.use(express.json({ limit: '1mb' }));\napp.use(shield.node()); // after the body parser, before your routes` },
+  next: { name: 'Next.js', dep: /^next$/, code: `// lib/shield.ts\nimport { createShield } from 'fruit-guard/shield';\nexport const shield = createShield({ mode: 'watch', aiRoutes: ['/api/chat'], onEvent: (e) => console.log('guard', e.kind, e.path) });\n\n// app/api/chat/route.ts\nimport { shield } from '@/lib/shield';\nexport const POST = shield.fetch(async (req) => {\n  const body = await req.json();\n  return Response.json({ ok: true });\n});`, note: 'On Vercel each instance counts on its own, so also use the platform’s rate limit.' },
+  hono: { name: 'Hono', dep: /^hono$/, code: `import { Hono } from 'hono';\nimport { createShield } from 'fruit-guard/shield';\n\nconst app = new Hono();\nconst shield = createShield({ mode: 'watch' });\napp.use('*', async (c, next) => (await shield.check(c.req.raw)) ?? next());` },
+  workers: { name: 'Cloudflare Workers', dep: /^wrangler$/, code: `import { createShield } from 'fruit-guard/shield';\nconst shield = createShield({ mode: 'watch', proxy: 'cloudflare' });\n\nexport default {\n  fetch: shield.fetch(async (request, env) => new Response('hello')),\n};`, note: 'Each Worker instance counts on its own, so add a Cloudflare rate limit rule for a hard limit.' },
+  fastify: { name: 'Fastify', dep: /^fastify$/, code: `import { createShield } from 'fruit-guard/shield';\nconst shield = createShield({ mode: 'watch' });\n\napp.addHook('preHandler', async (req, reply) => {\n  const v = shield.inspect({ method: req.method, url: req.url, headers: req.headers, body: req.body, ip: req.ip });\n  if (!v.ok) { const a = shield.answer(v); return reply.code(a.status).headers(a.headers).send(a.body); }\n});` },
+  node: { name: 'plain Node', dep: /^$/, code: `import http from 'node:http';\nimport { createShield } from 'fruit-guard/shield';\nconst shield = createShield({ mode: 'watch' });\nconst guard = shield.node();\n\n// Bodies: read them first and set req.body, or the shield checks only the address and headers.\nhttp.createServer((req, res) => guard(req, res, () => res.end('hello'))).listen(3000);` },
+};
+export function detect(root: string): string {
+  try { const j = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')); const d = Object.keys({ ...j.dependencies, ...j.devDependencies }); for (const k of ['next', 'fastify', 'hono', 'express']) if (d.some((x) => SETUPS[k].dep.test(x))) return k; if (existsSync(join(root, 'wrangler.jsonc')) || existsSync(join(root, 'wrangler.toml'))) return 'workers'; } catch { /* no package.json */ }
+  return 'node';
+}
+export function setupText(k: string): string {
+  const s = SETUPS[k];
+  return `Fruit Guard shield for ${s.name}\n\n1. npm install fruit-guard\n2. Add this:\n\n${s.code}\n\n3. Run it in 'watch' mode for a few days and read the events. Fields that may hold HTML or code go into richFields. Routes that feed an AI go into aiRoutes.\n4. Then set mode: 'block', and check it: npx fruit-guard drill http://localhost:3000/\n\nBehind a proxy, set proxy: 1 (or 'cloudflare'), or every visitor counts as one address.${s.note ? `\n${s.note}` : ''}\nThe shield is a second lock. Keep using query parameters, escaping and permission checks in the code itself.`;
+}

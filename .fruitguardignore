@@ -1,0 +1,7 @@
+# These files hold attack samples and patterns on purpose.
+src/core/attacks.ts
+src/core/inject.ts
+src/shield/patterns.ts
+test/
+src/core/lines.ts
+src/core/command.ts
