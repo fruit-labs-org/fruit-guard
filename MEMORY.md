@@ -16,4 +16,4 @@ v0.1.0 built and tested, website and main-site section built. See "Next steps" f
 - 2026-12-25: The demo API has no lockout (shared addresses) and stores nothing.
 
 ## Log
-- 2026-12-25: Everything written. Clean install from the tarball checked on macOS (Node 24) and Linux (Node 20, Docker).
+- 2026-12-25: 4K trailer finished in ~/Movies/my-works/fruit-guard-trailer. Everything written. Clean install from the tarball checked on macOS (Node 24) and Linux (Node 20, Docker).
